@@ -1,0 +1,51 @@
+{
+  "name": "@blockstacking/pico-gunzip",
+  "version": "0.1.0",
+  "description": "Synchronous gzip decompression in 496 bytes",
+  "keywords": [
+    "gunzip",
+    "gzip",
+    "inflate",
+    "deflate",
+    "decompress",
+    "sync",
+    "tiny",
+    "small",
+    "browser"
+  ],
+  "license": "MIT",
+  "author": "jimhigson",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jimhigson/pico-gunzip.git"
+  },
+  "homepage": "https://github.com/jimhigson/pico-gunzip#readme",
+  "bugs": "https://github.com/jimhigson/pico-gunzip/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./checked": {
+      "types": "./checked.d.ts",
+      "default": "./dist/checked.js"
+    }
+  },
+  "files": [
+    "dist",
+    "index.d.ts",
+    "checked.d.ts"
+  ],
+  "scripts": {
+    "build": "esbuild src/checked.js --minify --format=esm --outfile=dist/checked.js",
+    "golf": "node tools/golf.js",
+    "size": "node tools/size.js",
+    "test": "node --test",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,1 @@
+import g from"./index.js";function i(t){const{length:o}=t;if(o<18||t[0]!==31||t[1]!==139||t[2]!==8)throw Error("not gzip");const e=g(t);let r=-1;for(const c of e){r^=c;for(let n=8;n--;)r=r>>>1^(r&1&&3988292384)}const f=new DataView(t.buffer,t.byteOffset+o-8);if(f.getInt32(0,!0)!==~r||f.getUint32(4,!0)!==e.length)throw Error("corrupt gzip");return e}export{i as default};
